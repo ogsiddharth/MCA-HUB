@@ -1,17 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BookOpen, Globe, HeartHandshake, ShieldAlert } from "lucide-react";
-import { getPlatformStats } from "@/lib/resources";
+import { siteConfig } from "@/data/site-config";
+import { getSimpleStats } from "@/lib/resources";
 import styles from "./About.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about MCA Notes Hub — an independent, completely free educational initiative created to help MCA students.",
+    "Learn about MCA Notes Hub — an independent, free educational initiative organizing MCA study resources on Google Drive.",
 };
 
 export default function AboutPage() {
-  const stats = getPlatformStats();
+  const stats = getSimpleStats();
 
   return (
     <>
@@ -22,10 +23,10 @@ export default function AboutPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">About</span>
           </nav>
-          <h1 className="page-hero-title">About MCA Notes Hub</h1>
+          <h1 className="page-hero-title">About {siteConfig.name}</h1>
           <p className="page-hero-desc">
-            Learn Together. Grow Together. Making exam-focused MCA study
-            resources simple, structured, and freely accessible.
+            {siteConfig.tagline} Making free MCA study resources easy to find
+            and download from Google Drive.
           </p>
         </div>
       </section>
@@ -37,18 +38,14 @@ export default function AboutPage() {
               <div className={styles.card}>
                 <h2 className={styles.heading}>Our Mission</h2>
                 <p className={styles.paragraph}>
-                  MCA Notes Hub is an independent, free educational initiative
-                  focused on making quality study resources accessible to MCA
-                  students.
+                  {siteConfig.name} is an independent, completely free
+                  educational initiative focused on making quality study
+                  materials accessible to MCA students.
                 </p>
                 <p className={styles.paragraph}>
-                  Finding reliable, readable notes shouldn&apos;t require
-                  scrolling through dozens of chat messages or paying for
-                  locked documents. This platform gathers notes, important
-                  definitions, revision PDFs, and previous year question papers
-                  in one calm, organized place — with clear support for both{" "}
-                  <strong>Hinglish</strong> explanations and{" "}
-                  <strong>English</strong> exam-ready material.
+                  All notes, important definitions, PYQs, and revision PDFs are
+                  stored cleanly in Google Drive so students can open, read, or
+                  download what they need without logins, forms, or paywalls.
                 </p>
               </div>
 
@@ -57,11 +54,10 @@ export default function AboutPage() {
                   <span className={styles.iconWrap} aria-hidden="true">
                     <BookOpen size={20} />
                   </span>
-                  <h3 className={styles.valueTitle}>Honest &amp; Verified</h3>
+                  <h3 className={styles.valueTitle}>Organized Simply</h3>
                   <p className={styles.valueText}>
-                    We only count and enable downloads for real PDF files
-                    available in the library. Missing papers are clearly marked
-                    instead of showing fake or broken links.
+                    Browse by semester, subject, category, and language instead
+                    of searching through messy chat groups.
                   </p>
                 </div>
 
@@ -69,11 +65,10 @@ export default function AboutPage() {
                   <span className={styles.iconWrap} aria-hidden="true">
                     <Globe size={20} />
                   </span>
-                  <h3 className={styles.valueTitle}>Bilingual Approach</h3>
+                  <h3 className={styles.valueTitle}>Hinglish &amp; English</h3>
                   <p className={styles.valueText}>
-                    Hinglish helps build conceptual understanding quickly, while
-                    English versions support clear academic writing during
-                    university exams.
+                    Simple Hinglish for quick understanding and clear academic
+                    English for university exam preparation.
                   </p>
                 </div>
 
@@ -81,10 +76,10 @@ export default function AboutPage() {
                   <span className={styles.iconWrap} aria-hidden="true">
                     <HeartHandshake size={20} />
                   </span>
-                  <h3 className={styles.valueTitle}>Completely Free</h3>
+                  <h3 className={styles.valueTitle}>Always Free</h3>
                   <p className={styles.valueText}>
-                    No accounts, no paywalls, and no paid subscriptions. Every
-                    available resource can be previewed and downloaded freely.
+                    No student login, no registration, no subscriptions, and no
+                    tracking. Direct Google Drive access for everyone.
                   </p>
                 </div>
               </div>
@@ -98,12 +93,10 @@ export default function AboutPage() {
                     Independent Platform Disclaimer
                   </h3>
                   <p className={styles.disclaimerText}>
-                    MCA Notes Hub is maintained independently and is{" "}
+                    {siteConfig.name} is maintained independently and is{" "}
                     <strong>not</strong> an official website of VBSPU or any
-                    university. It is not affiliated with, sponsored by, or
-                    endorsed by any university administration. Students should
-                    always cross-check official syllabus updates and exam
-                    notices from their respective university portal.
+                    university. Students should always verify official syllabus
+                    updates and exam notices from their respective university.
                   </p>
                 </div>
               </div>
@@ -111,27 +104,23 @@ export default function AboutPage() {
 
             <aside className={styles.sidebar}>
               <div className={styles.sideCard}>
-                <h2 className={styles.sideHeading}>Current Library</h2>
+                <h2 className={styles.sideHeading}>Directory Summary</h2>
                 <ul className={styles.statList}>
                   <li>
-                    <span>Available PDFs</span>
-                    <strong>{stats.totalAvailableResources}</strong>
+                    <span>Subjects Listed</span>
+                    <strong>{stats.totalSubjects}</strong>
                   </li>
                   <li>
-                    <span>Subjects Covered</span>
-                    <strong>{stats.totalSubjectsWithResources}</strong>
+                    <span>Resource Categories</span>
+                    <strong>{stats.totalCategories}</strong>
                   </li>
                   <li>
-                    <span>Hinglish PDFs</span>
+                    <span>Hinglish Categories</span>
                     <strong>{stats.hinglishCount}</strong>
                   </li>
                   <li>
-                    <span>English PDFs</span>
+                    <span>English Categories</span>
                     <strong>{stats.englishCount}</strong>
-                  </li>
-                  <li>
-                    <span>Total Verified Pages</span>
-                    <strong>{stats.totalPages}</strong>
                   </li>
                 </ul>
                 <Link

@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export lets Netlify (or any static host) serve the site for free
-  // with zero server runtime needed. All dynamic routes use generateStaticParams.
+  // Pure static export: generates ready-to-host HTML/CSS/JS inside `out/`.
+  // Google Drive hosts all PDFs — zero backend, database, or server runtime needed.
   output: "export",
   trailingSlash: true,
   images: {

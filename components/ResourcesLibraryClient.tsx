@@ -80,7 +80,6 @@ export function ResourcesLibraryClient({
     [initialResources, query, semester, subject, language, type, sort]
   );
 
-  const availableMatches = filteredResources.filter((r) => r.available).length;
   const hasActiveFilters =
     query.trim().length > 0 ||
     semester !== "all" ||
@@ -165,8 +164,7 @@ export function ResourcesLibraryClient({
       <div className={styles.resultsBar} aria-live="polite">
         <p className={styles.countText}>
           Showing <strong>{filteredResources.length}</strong>{" "}
-          {filteredResources.length === 1 ? "entry" : "entries"} (
-          {availableMatches} available to view &amp; download)
+          {filteredResources.length === 1 ? "resource category" : "resource categories"}
         </p>
       </div>
 

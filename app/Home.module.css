@@ -137,19 +137,96 @@
   gap: 1.15rem;
 }
 
-.resourceGrid {
+.subjectGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.15rem;
 }
 
-.featuresGrid {
+.subjectCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-base);
+}
+
+.subjectCard:hover {
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.subjectTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.codeBadge {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-navy);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.codeMuted {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.semTag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.subjectTitle {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+
+.subjectTitle a:hover {
+  color: var(--color-primary);
+}
+
+.subjectDesc {
+  margin-top: 0.45rem;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.subjectActions {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.stepsGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.15rem;
 }
 
-.featureCard {
+.stepCard {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -157,7 +234,7 @@
   box-shadow: var(--shadow-xs);
 }
 
-.featureIcon {
+.stepIcon {
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -169,13 +246,13 @@
   margin-bottom: 1rem;
 }
 
-.featureTitle {
+.stepTitle {
   font-size: 1.04rem;
   font-weight: 700;
   color: var(--color-navy);
 }
 
-.featureDesc {
+.stepDesc {
   margin-top: 0.45rem;
   font-size: 0.89rem;
   line-height: 1.6;
@@ -245,9 +322,12 @@
 
 @media (min-width: 640px) {
   .semesterGrid,
-  .resourceGrid,
-  .featuresGrid {
+  .subjectGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stepsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .ctaBox {
@@ -265,12 +345,11 @@
     gap: 3.5rem;
   }
 
-  .resourceGrid {
+  .subjectGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .semesterGrid,
-  .featuresGrid {
+  .semesterGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 

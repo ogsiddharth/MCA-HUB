@@ -2,28 +2,29 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  FileText,
+  ExternalLink,
+  FolderSearch,
   GraduationCap,
-  Languages,
-  Layers,
-  ShieldCheck,
-  Sparkles,
+  MousePointerClick,
+  Download,
 } from "lucide-react";
+import { driveLinks, getSubjectDriveLink } from "@/data/drive-links";
 import { semesters } from "@/data/semesters";
+import { siteConfig } from "@/data/site-config";
 import {
-  getPlatformStats,
-  getPopularResources,
+  getPopularSubjects,
   getResourcesBySemester,
+  getSimpleStats,
   getSubjectsBySemester,
 } from "@/lib/resources";
 import { SemesterCard } from "@/components/SemesterCard";
-import { ResourceCard } from "@/components/ResourceCard";
 import { ShareButton } from "@/components/ShareButton";
+import { SocialIcon } from "@/components/SocialIcon";
 import styles from "./Home.module.css";
 
 export default function HomePage() {
-  const stats = getPlatformStats();
-  const popularResources = getPopularResources(6);
+  const stats = getSimpleStats();
+  const popularSubjects = getPopularSubjects(6);
 
   return (
     <>
@@ -37,55 +38,53 @@ export default function HomePage() {
             </span>
             <h1 className={styles.heroTitle}>Your MCA Journey, Made Easier.</h1>
             <p className={styles.heroDesc}>
-              Explore free MCA notes, important definitions, previous year
-              papers and exam-oriented study resources.
+              Browse organized MCA study notes, important definitions, previous
+              year question papers, and revision folders in Hinglish and English
+              — hosted directly on Google Drive for free.
             </p>
             <div className={styles.heroActions}>
               <Link href="/resources" className="btn btn-primary">
                 Explore Resources
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
-              <Link href="/resources?language=Hinglish" className="btn btn-secondary">
-                Hinglish Notes
-              </Link>
-              <Link href="/resources?language=English" className="btn btn-secondary">
-                English Notes
-              </Link>
+              <a
+                href={driveLinks.root}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                Open Google Drive
+                <ExternalLink size={16} aria-hidden="true" />
+              </a>
             </div>
-            <p className={styles.taglineNote}>
-              Learn Together. Grow Together.
-            </p>
+            <p className={styles.taglineNote}>{siteConfig.tagline}</p>
           </div>
 
-          <div className={styles.heroCard} aria-label="Platform highlights">
-            <h2 className={styles.heroCardTitle}>Library Snapshot</h2>
+          <div className={styles.heroCard} aria-label="Platform snapshot">
+            <h2 className={styles.heroCardTitle}>Quick Overview</h2>
             <p className={styles.heroCardSub}>
-              Live counts calculated directly from available PDF files.
+              No login. No registration. Open any folder directly on Google Drive.
             </p>
             <div className={styles.statGrid}>
               <div className={styles.statBox}>
-                <span className={styles.statNumber}>
-                  {stats.totalAvailableResources}
-                </span>
-                <span className={styles.statLabel}>Available PDFs</span>
+                <span className={styles.statNumber}>{stats.totalSubjects}</span>
+                <span className={styles.statLabel}>Subjects Listed</span>
               </div>
               <div className={styles.statBox}>
-                <span className={styles.statNumber}>
-                  {stats.totalSubjectsWithResources}
-                </span>
-                <span className={styles.statLabel}>Subjects Covered</span>
+                <span className={styles.statNumber}>{stats.totalCategories}</span>
+                <span className={styles.statLabel}>Resource Categories</span>
               </div>
               <div className={styles.statBox}>
                 <span className={styles.statNumber}>{stats.hinglishCount}</span>
-                <span className={styles.statLabel}>Hinglish PDFs</span>
+                <span className={styles.statLabel}>Hinglish Categories</span>
               </div>
               <div className={styles.statBox}>
                 <span className={styles.statNumber}>{stats.englishCount}</span>
-                <span className={styles.statLabel}>English PDFs</span>
+                <span className={styles.statLabel}>English Categories</span>
               </div>
             </div>
             <div className={styles.heroCardFoot}>
-              <span>{stats.totalPages} verified pages available</span>
+              <span>Direct access via Google Drive</span>
               <Link href="/resources" className={styles.heroCardLink}>
                 Browse all →
               </Link>
@@ -102,28 +101,26 @@ export default function HomePage() {
               <span className="section-eyebrow">Structured Learning</span>
               <h2 className="section-title">Browse by Semester</h2>
               <p className="section-subtitle">
-                Jump straight to your semester. New subjects and semesters are
-                added automatically as PDFs become available.
+                Pick your semester to explore subjects and open the matching
+                Google Drive folders.
               </p>
             </div>
             <Link href="/resources" className="btn btn-secondary btn-sm">
-              View All Resources
+              View All Categories
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
           <div className={styles.semesterGrid}>
             {semesters.map((semester) => {
-              const semResources = getResourcesBySemester(semester.id, {
-                includeUnavailable: false,
-              });
               const semSubjects = getSubjectsBySemester(semester.id);
+              const semResources = getResourcesBySemester(semester.id);
               return (
                 <SemesterCard
                   key={semester.id}
                   semester={semester}
-                  resourceCount={semResources.length}
                   subjectCount={semSubjects.length}
+                  resourceCount={semResources.length}
                 />
               );
             })}
@@ -131,117 +128,156 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Popular Resources */}
+      {/* Popular Subjects */}
       <section className="section section-muted">
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="section-eyebrow">Most Helpful</span>
-              <h2 className="section-title">Popular Resources</h2>
+              <span className="section-eyebrow">Quick Access</span>
+              <h2 className="section-title">Popular Subjects</h2>
               <p className="section-subtitle">
-                Start with high-priority definitions, diagrams, and quick
-                revision PDFs ready to view or download.
+                Open a subject page for Definitions, Short Notes, Complete Notes,
+                PYQs, and Revision folders.
               </p>
             </div>
-            <Link href="/resources" className="btn btn-primary btn-sm">
-              Full Library ({stats.totalAvailableResources})
+            <Link href="/semesters/semester-1" className="btn btn-primary btn-sm">
+              MCA 1st Semester
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className={styles.resourceGrid}>
-            {popularResources.map((resource) => (
-              <ResourceCard key={resource.id} resource={resource} />
-            ))}
+          <div className={styles.subjectGrid}>
+            {popularSubjects.map((subject) => {
+              const semester = semesters.find((s) => s.id === subject.semesterId);
+              const drive = semester
+                ? getSubjectDriveLink(semester.driveKey, subject.driveKey)
+                : { url: driveLinks.root, isSpecific: false };
+
+              return (
+                <article key={subject.slug} className={styles.subjectCard}>
+                  <div className={styles.subjectTop}>
+                    {subject.code ? (
+                      <span className={styles.codeBadge}>{subject.code}</span>
+                    ) : (
+                      <span className={styles.codeMuted}>Subject</span>
+                    )}
+                    {semester && (
+                      <span className={styles.semTag}>{semester.shortName}</span>
+                    )}
+                  </div>
+                  <h3 className={styles.subjectTitle}>
+                    <Link href={`/subjects/${subject.slug}`}>
+                      {subject.name}
+                    </Link>
+                  </h3>
+                  <p className={styles.subjectDesc}>{subject.description}</p>
+                  <div className={styles.subjectActions}>
+                    <Link
+                      href={`/subjects/${subject.slug}`}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      View Categories
+                    </Link>
+                    <a
+                      href={drive.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      Google Drive
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Why MCA Notes Hub */}
+      {/* How It Works */}
       <section className="section">
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="section-eyebrow">Built for Students</span>
-              <h2 className="section-title">Why MCA Notes Hub?</h2>
+              <span className="section-eyebrow">Simple &amp; Fast</span>
+              <h2 className="section-title">How It Works</h2>
               <p className="section-subtitle">
-                Simple, distraction-free study materials designed around how MCA
-                students actually revise for exams.
+                Everything is organized cleanly so you reach the PDF you need in
+                seconds.
               </p>
             </div>
           </div>
 
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}>
-              <span className={styles.featureIcon} aria-hidden="true">
-                <Languages size={21} />
+          <div className={styles.stepsGrid}>
+            <div className={styles.stepCard}>
+              <span className={styles.stepIcon} aria-hidden="true">
+                <FolderSearch size={21} />
               </span>
-              <h3 className={styles.featureTitle}>Hinglish &amp; English</h3>
-              <p className={styles.featureDesc}>
-                Understand concepts easily with simple Hinglish notes, and
-                switch to clean academic English whenever both versions exist.
+              <h3 className={styles.stepTitle}>1. Pick Semester &amp; Subject</h3>
+              <p className={styles.stepDesc}>
+                Choose your semester, select a subject, and filter by Hinglish,
+                English, or resource category.
               </p>
             </div>
 
-            <div className={styles.featureCard}>
-              <span className={styles.featureIcon} aria-hidden="true">
-                <Layers size={21} />
+            <div className={styles.stepCard}>
+              <span className={styles.stepIcon} aria-hidden="true">
+                <MousePointerClick size={21} />
               </span>
-              <h3 className={styles.featureTitle}>Subject-Wise Organization</h3>
-              <p className={styles.featureDesc}>
-                No scattered messaging-group files. Everything is neatly grouped
-                by semester, subject, language, and resource type.
+              <h3 className={styles.stepTitle}>2. Open Google Drive</h3>
+              <p className={styles.stepDesc}>
+                Click View / Download on Google Drive to open the matching study
+                folder safely in a new tab.
               </p>
             </div>
 
-            <div className={styles.featureCard}>
-              <span className={styles.featureIcon} aria-hidden="true">
-                <FileText size={21} />
+            <div className={styles.stepCard}>
+              <span className={styles.stepIcon} aria-hidden="true">
+                <Download size={21} />
               </span>
-              <h3 className={styles.featureTitle}>Fast Viewing &amp; Downloads</h3>
-              <p className={styles.featureDesc}>
-                Preview original unmodified PDFs directly in your browser or
-                download them for offline revision on laptop or mobile.
-              </p>
-            </div>
-
-            <div className={styles.featureCard}>
-              <span className={styles.featureIcon} aria-hidden="true">
-                <ShieldCheck size={21} />
-              </span>
-              <h3 className={styles.featureTitle}>Free &amp; Independent</h3>
-              <p className={styles.featureDesc}>
-                No accounts, no paywalls, and no hidden subscriptions. Built
-                independently to support students with zero friction.
+              <h3 className={styles.stepTitle}>3. Read or Download Free</h3>
+              <p className={styles.stepDesc}>
+                Select any PDF inside Drive to preview online or download for
+                offline exam revision — zero sign-in required.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Share CTA */}
+      {/* About & Social CTA */}
       <section className={styles.ctaSection}>
         <div className="container">
           <div className={styles.ctaBox}>
             <div className={styles.ctaContent}>
               <span className={styles.ctaBadge}>
-                <Sparkles size={14} aria-hidden="true" />
-                Help Your Classmates
+                <BookOpen size={14} aria-hidden="true" />
+                About {siteConfig.name}
               </span>
               <h2 className={styles.ctaTitle}>
-                Found these notes helpful? Share with your batch.
+                Built independently to help MCA students learn together.
               </h2>
               <p className={styles.ctaDesc}>
-                Pass MCA Notes Hub along to friends preparing for semester
-                exams so everyone can revise together for free.
+                Free educational notes, definitions, and PYQ folders organized in
+                one calm place. Follow updates on Instagram or share this site
+                with your batchmates.
               </p>
             </div>
             <div className={styles.ctaActions}>
-              <ShareButton className="btn btn-accent" />
-              <Link href="/about" className={`btn ${styles.ctaSecondary}`}>
-                <BookOpen size={16} aria-hidden="true" />
-                About Our Mission
-              </Link>
+              <a
+                href={siteConfig.socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-accent"
+              >
+                <SocialIcon name="instagram" size={16} />
+                Instagram ({siteConfig.instagramHandle})
+              </a>
+              <ShareButton
+                label="Share Website"
+                className={`btn ${styles.ctaSecondary}`}
+              />
             </div>
           </div>
         </div>

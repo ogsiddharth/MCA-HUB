@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, FolderOpen } from "lucide-react";
+import { ArrowLeft, Clock, ExternalLink } from "lucide-react";
+import { getSubjectDriveLink } from "@/data/drive-links";
 import { subjects } from "@/data/subjects";
 import {
   getResourcesBySubject,
   getSemesterById,
   getSubjectBySlug,
-  groupSubjectResources,
+  RESOURCE_TYPES,
 } from "@/lib/resources";
 import { ResourceCard } from "@/components/ResourceCard";
 import styles from "./SubjectPage.module.css";
@@ -46,17 +47,10 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
   }
 
   const semester = getSemesterById(subject.semesterId);
-  const allSubjectResources = getResourcesBySubject(subject.slug, {
-    includeUnavailable: true,
-  });
-  const availableResources = allSubjectResources.filter((r) => r.available);
-  const hinglishCount = availableResources.filter(
-    (r) => r.language === "Hinglish"
-  ).length;
-  const englishCount = availableResources.filter(
-    (r) => r.language === "English"
-  ).length;
-  const groups = groupSubjectResources(allSubjectResources);
+  const subjectResources = getResourcesBySubject(subject.slug);
+  const drive = semester
+    ? getSubjectDriveLink(semester.driveKey, subject.driveKey)
+    : getSubjectDriveLink("semester1", subject.driveKey);
 
   return (
     <>
@@ -87,15 +81,19 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
           <p className="page-hero-desc">{subject.description}</p>
 
           <div className={styles.statsRow}>
+            <a
+              href={drive.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm"
+            >
+              View / Download on Google Drive
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
             <span className={styles.statChip}>
-              <strong>{availableResources.length}</strong> available{" "}
-              {availableResources.length === 1 ? "PDF" : "PDFs"}
-            </span>
-            <span className={styles.statChip}>
-              <strong>{hinglishCount}</strong> Hinglish
-            </span>
-            <span className={styles.statChip}>
-              <strong>{englishCount}</strong> English
+              {drive.isSpecific
+                ? "Direct subject folder linked"
+                : "Opens main Google Drive folder"}
             </span>
           </div>
         </div>
@@ -103,25 +101,34 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
 
       <section className="section">
         <div className="container">
-          {groups.length > 0 ? (
-            <div className={styles.groups}>
-              {groups.map((group) => (
-                <div key={group.label} className={styles.groupBlock}>
-                  <h2 className={styles.groupTitle}>{group.label}</h2>
-                  <div className={styles.grid}>
-                    {group.items.map((resource) => (
-                      <ResourceCard key={resource.id} resource={resource} />
-                    ))}
-                  </div>
+          <div className={styles.groups}>
+            {RESOURCE_TYPES.map((categoryType) => {
+              const items = subjectResources.filter(
+                (item) => item.resourceType === categoryType
+              );
+
+              return (
+                <div key={categoryType} className={styles.groupBlock}>
+                  <h2 className={styles.groupTitle}>{categoryType}</h2>
+                  {items.length > 0 ? (
+                    <div className={styles.grid}>
+                      {items.map((resource) => (
+                        <ResourceCard key={resource.id} resource={resource} />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className={styles.emptyBox}>
+                      <Clock size={22} aria-hidden="true" />
+                      <p>
+                        <strong>Coming Soon</strong> — {categoryType} folder for{" "}
+                        {subject.shortName} has not been linked yet.
+                      </p>
+                    </div>
+                  )}
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyBox}>
-              <FolderOpen size={28} aria-hidden="true" />
-              <p>No resources have been added for this subject yet.</p>
-            </div>
-          )}
+              );
+            })}
+          </div>
 
           <div className={styles.backRow}>
             {semester && (

@@ -155,7 +155,6 @@ export function FilterPanel({
             <option value="subject-asc">Subject (A–Z)</option>
             <option value="title-asc">Title (A–Z)</option>
             <option value="title-desc">Title (Z–A)</option>
-            <option value="pages-desc">Most Pages</option>
           </select>
         </div>
       </div>

@@ -1,20 +1,21 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ExternalLink } from "lucide-react";
+import { driveLinks } from "@/data/drive-links";
 import { semesters } from "@/data/semesters";
 import { subjects } from "@/data/subjects";
-import { getAllResources, getPlatformStats } from "@/lib/resources";
+import { getAllResources } from "@/lib/resources";
 import { ResourcesLibraryClient } from "@/components/ResourcesLibraryClient";
 
 export const metadata: Metadata = {
   title: "Resources Library",
   description:
-    "Search and filter free MCA study notes, important definitions, quick revision PDFs, and PYQs by semester, subject, language, and type.",
+    "Search and filter MCA study resources by semester, subject, language (Hinglish & English), and resource type. Open any folder directly on Google Drive.",
 };
 
 export default function ResourcesPage() {
-  const allResources = getAllResources({ includeUnavailable: true });
-  const stats = getPlatformStats();
+  const allResources = getAllResources();
 
   return (
     <>
@@ -27,10 +28,20 @@ export default function ResourcesPage() {
           </nav>
           <h1 className="page-hero-title">Resources Library</h1>
           <p className="page-hero-desc">
-            Browse {stats.totalAvailableResources} verified PDFs across{" "}
-            {stats.totalSubjectsWithResources} subjects in Hinglish and English.
-            Search by subject name, code, or topic keyword.
+            Filter study categories by semester, subject, Hinglish or English,
+            and resource type. Every card opens Google Drive in a new tab.
           </p>
+          <div style={{ marginTop: "1.1rem" }}>
+            <a
+              href={driveLinks.root}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+            >
+              Open Main Google Drive Folder
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 

@@ -5,13 +5,6 @@
 [build.environment]
   NODE_VERSION = "22"
 
-[[headers]]
-  for = "/resources/*.pdf"
-  [headers.values]
-    Content-Type = "application/pdf"
-    X-Content-Type-Options = "nosniff"
-    Cache-Control = "public, max-age=604800"
-
 [[redirects]]
   from = "/*"
   to = "/404.html"
