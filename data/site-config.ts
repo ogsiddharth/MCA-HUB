@@ -26,10 +26,10 @@ export const siteConfig: SiteConfig = {
   name: "MCA Notes Hub",
   tagline: "Learn Together. Grow Together.",
   mission: "Provide free educational resources to MCA students.",
-  instagramHandle: "@siiddharth.15",
+  instagramHandle: "mastersid",
   githubHandle: "ogsiddharth/MCA-HUB",
   socialLinks: {
-    instagram: "https://www.instagram.com/siiddharth.15/",
+    instagram: "https://www.instagram.com/mastersid?jplx=N3N5YmM2cWNwc2s=",
     github: "https://github.com/ogsiddharth/MCA-HUB",
     telegram: "",
   },

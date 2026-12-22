@@ -11,7 +11,7 @@
  */
 
 export const DRIVE_ROOT_URL =
-  "https://drive.google.com/drive/folders/1WjwUO-CzW7Lkrh7u0HlCj2amjK5K9uIH";
+  "https://drive.google.com/drive/folders/1WjwUO-CzW7Lkrh7u0HlCj2amjK5K9uIH?usp=sharing";
 
 export interface DriveSemesterConfig {
   label: string;
