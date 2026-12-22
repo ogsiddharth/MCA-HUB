@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.sm {
+  padding: 0.3rem 0.62rem;
+  font-size: 0.74rem;
+}
+
+.md {
+  padding: 0.42rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.hinglish {
+  color: var(--color-hinglish-text);
+  background-color: var(--color-hinglish-bg);
+  border-color: var(--color-hinglish-border);
+}
+
+.english {
+  color: var(--color-english-text);
+  background-color: var(--color-english-bg);
+  border-color: var(--color-english-border);
+}

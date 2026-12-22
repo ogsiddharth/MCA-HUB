@@ -1,0 +1,113 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.empty {
+  background-color: #fbfcfd;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.empty .iconWrap {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.statusActive {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.statusSoon {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  letter-spacing: -0.015em;
+}
+
+.description {
+  margin-top: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.footer {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.meta {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.metaMuted {
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+}
+
+.arrow {
+  display: inline-flex;
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+}
+
+.card:hover .arrow {
+  transform: translateX(3px);
+}

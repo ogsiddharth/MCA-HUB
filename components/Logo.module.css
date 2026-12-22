@@ -1,0 +1,44 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-navy);
+}
+
+.inverted {
+  color: #ffffff;
+}
+
+.mark {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.logo:hover .mark {
+  transform: translateY(-1px);
+}
+
+.textWrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.tagline {
+  margin-top: 0.18rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}
+
+.inverted .tagline {
+  color: #cbd5e1;
+}
