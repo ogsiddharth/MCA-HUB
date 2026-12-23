@@ -31,7 +31,7 @@ export const siteConfig: SiteConfig = {
   socialLinks: {
     instagram: "https://www.instagram.com/mastersid?jplx=N3N5YmM2cWNwc2s=",
     github: "https://github.com/ogsiddharth/MCA-HUB",
-    telegram: "",
+    telegram: "https://t.me/mcanoteshub",
   },
   mainDriveUrl: driveLinks.root,
 };
